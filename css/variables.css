@@ -1,0 +1,76 @@
+/* ==========================================================================
+   ChordCraft Design System — Variables (css/variables.css)
+   Defines colors, typography, spacing, shadows, and layout tokens.
+   ========================================================================== */
+
+:root {
+    /* 1. Color Palette (Dark Studio Theme) */
+    --bg-app: #0f1117;              /* Main app background (deep dark charcoal) */
+    --bg-surface: #181b24;          /* Card and panel background */
+    --bg-surface-elevated: #222634; /* Inputs, dropdowns, and hover states */
+    --bg-header: #13161f;           /* Top navigation bar background */
+
+    /* Brand & Accent Colors */
+    --color-primary: #7c5cff;       /* Main action buttons & active highlights */
+    --color-primary-hover: #6a48f5; /* Button hover/tap state */
+    --color-primary-soft: rgba(124, 92, 255, 0.15); /* Subtle tinted backgrounds */
+
+    /* Status & Semantic Colors */
+    --color-success: #22c55e;       /* Saved indicator & online status */
+    --color-warning: #f59e0b;       /* Locked chord highlight */
+    --color-danger: #ef4444;        /* Delete / remove buttons */
+    --color-danger-hover: #dc2626;
+
+    /* Text Colors */
+    --text-primary: #f3f4f6;        /* Main readable text (crisp off-white) */
+    --text-secondary: #9ca3af;      /* Labels, hints, and subtitles */
+    --text-muted: #6b7280;          /* Disabled text and placeholders */
+    --text-inverse: #ffffff;        /* Text on top of primary/danger buttons */
+
+    /* Borders & Dividers */
+    --border-subtle: #2a2f3d;       /* Soft card outlines */
+    --border-focus: #7c5cff;        /* Highlight border when tapping an input */
+
+    /* 2. Typography */
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+    /* Font Sizes (Mobile-first readable scale) */
+    --text-xs: 0.75rem;   /* 12px - badges, hints */
+    --text-sm: 0.875rem;  /* 14px - labels, secondary buttons */
+    --text-base: 1rem;    /* 16px - prevents automatic zoom on mobile inputs */
+    --text-lg: 1.125rem;  /* 18px - card titles */
+    --text-xl: 1.375rem;  /* 22px - section headings */
+    --text-2xl: 1.75rem;  /* 28px - main app title */
+
+    /* 3. Spacing Scale */
+    --space-1: 0.25rem;   /* 4px */
+    --space-2: 0.5rem;    /* 8px */
+    --space-3: 0.75rem;   /* 12px */
+    --space-4: 1rem;      /* 16px */
+    --space-5: 1.25rem;   /* 20px */
+    --space-6: 1.5rem;    /* 24px */
+    --space-8: 2rem;      /* 32px */
+
+    /* 4. Borders, Radius & Shadows */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-full: 9999px;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+
+    /* 5. Layout & Touch Targets */
+    --container-max: 1280px;        /* Max width on desktop monitors */
+    --touch-target-min: 44px;       /* Minimum height for comfortable thumb taps */
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
+
+    /* 6. Z-Index Layers */
+    --z-dropdown: 50;
+    --z-sticky: 100;
+    --z-modal: 200;
+    --z-toast: 300;
+}

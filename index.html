@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChordCraft - Chord Progression Generator & Songwriting Assistant</title>
+    <meta name="description" content="A web-based chord progression generator and songwriting assistant for mapping out harmonic structures.">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Application Header -->
+        <header class="site-header">
+            <div class="header-content max-width-container">
+                <div class="brand">
+                    <h1>ChordCraft</h1>
+                    <p class="tagline">Create. Explore. Compose.</p>
+                </div>
+                <div id="offline-indicator" class="status-badge offline" aria-hidden="true" title="Currently Offline">Offline Ready</div>
+            </div>
+        </header>
+
+        <main id="main-content" class="max-width-container">
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view-panel" aria-label="Dashboard">
+                <div class="view-header dashboard-header">
+                    <h2>My Projects</h2>
+                    <button id="new-project-btn" class="btn primary-btn">+ New Project</button>
+                </div>
+                
+                <div class="dashboard-content">
+                    <!-- Stats / Quick Info Bar -->
+                    <div class="portfolio-summary">
+                        <p>Total Projects: <span id="project-count">0</span></p>
+                    </div>
+
+                    <!-- Project Grid / List -->
+                    <div id="project-list" class="project-grid" role="region" aria-label="Saved Projects List">
+                        <div class="empty-state">
+                            <p>No projects yet. Click 'New Project' to start composing.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Workspace Editor View -->
+            <section id="workspace-view" class="view-panel hidden" aria-label="Project Workspace">
+                <div class="view-header workspace-header">
+                    <button id="back-to-dashboard-btn" class="btn secondary-btn" aria-label="Return to Dashboard">← Dashboard</button>
+                    <div class="project-title-group">
+                        <label for="project-name-input" class="sr-only">Project Name</label>
+                        <input type="text" id="project-name-input" class="editable-title" value="Untitled Project" required aria-required="true">
+                        <span class="save-indicator" id="autosave-indicator">Saved</span>
+                    </div>
+                    <div class="workspace-actions">
+                        <button id="delete-project-btn" class="btn danger-btn" title="Delete Project">Delete</button>
+                    </div>
+                </div>
+
+                <div class="workspace-body">
+                    <!-- Sidebar / Top Bar for Parameters -->
+                    <aside class="parameters-sidebar" aria-label="Harmonic Configuration">
+                        <div class="sidebar-header">
+                            <h3>Harmonic Settings</h3>
+                        </div>
+                        <form id="generator-form" class="generator-form">
+                            <fieldset class="form-group-set">
+                                <legend>Tonality</legend>
+                                
+                                <div class="form-control">
+                                    <label for="key-select">Root Key</label>
+                                    <select id="key-select" name="key" required>
+                                        <option value="" disabled selected>Select Key...</option>
+                                        <optgroup label="Keys">
+                                            <option value="C">C</option>
+                                            <option value="C#">C♯ / D♭</option>
+                                            <option value="D">D</option>
+                                            <option value="D#">D♯ / E♭</option>
+                                            <option value="E">E</option>
+                                            <option value="F">F</option>
+                                            <option value="F#">F♯ / G♭</option>
+                                            <option value="G">G</option>
+                                            <option value="G#">G♯ / A♭</option>
+                                            <option value="A">A</option>
+                                            <option value="A#">A♯ / B♭</option>
+                                            <option value="B">B</option>
+                                        </optgroup>
+                                    </select>
+                                    <span class="field-hint">Master root pitch</span>
+                                </div>
+
+                                <div class="form-control">
+                                    <label for="scale-select">Scale Mode</label>
+                                    <select id="scale-select" name="scale" required>
+                                        <option value="major" selected>Major (Ionian)</option>
+                                        <option value="natural-minor">Natural Minor (Aeolian)</option>
+                                        <option value="harmonic-minor">Harmonic Minor</option>
+                                        <option value="melodic-minor">Melodic Minor</option>
+                                    </select>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="form-group-set">
+                                <legend>Vibe & Style</legend>
+
+                                <div class="form-control">
+                                    <label for="time-signature-select">Time Signature</label>
+                                    <select id="time-signature-select" name="timeSignature">
+                                        <option value="4/4" selected>4/4</option>
+                                        <option value="3/4">3/4</option>
+                                        <option value="6/8">6/8</option>
+                                        <option value="2/4">2/4</option>
+                                        <option value="5/4">5/4</option>
+                                        <option value="7/8">7/8</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-control">
+                                    <label for="genre-select">Genre Context</label>
+                                    <select id="genre-select" name="genre">
+                                        <option value="pop">Pop</option>
+                                        <option value="trap">Trap</option>
+                                        <option value="rnb">R&B</option>
+                                        <option value="rock">Rock</option>
+                                        <option value="indie">Indie</option>
+                                        <option value="lofi">Lo-fi</option>
+                                        <option value="cinematic">Cinematic</option>
+                                        <option value="custom">Custom / Generic</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-control">
+                                    <label for="mood-select">Emotional Mood</label>
+                                    <select id="mood-select" name="mood">
+                                        <option value="emotional">Emotional</option>
+                                        <option value="happy">Happy</option>
+                                        <option value="sad">Sad</option>
+                                        <option value="calm">Calm</option>
+                                        <option value="romantic">Romantic</option>
+                                        <option value="dark">Dark</option>
+                                        <option value="energetic">Energetic</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-control">
+                                    <label for="instrument-select">Timbre / Instrument</label>
+                                    <select id="instrument-select" name="instrument">
+                                        <option value="piano">Piano</option>
+                                        <option value="acoustic-guitar">Acoustic Guitar</option>
+                                        <option value="electric-guitar">Electric Guitar</option>
+                                        <option value="synth">Synth Pads</option>
+                                        <option value="strings">Orchestral Strings</option>
+                                        <option value="bass">Electric Bass</option>
+                                    </select>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="form-group-set">
+                                <legend>Complexity Level</legend>
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="complexity" value="simple" checked>
+                                        <span>Simple (Triads)</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="complexity" value="intermediate">
+                                        <span>Intermediate (7ths, sus)</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="complexity" value="advanced">
+                                        <span>Advanced (Ext, alt)</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <div class="form-actions sticky-actions">
+                                <button type="submit" id="generate-btn" class="btn primary-btn btn-lg btn-block">Generate Progressions</button>
+                            </div>
+                        </form>
+                    </aside>
+
+                    <!-- Main Workspace Area -->
+                    <section class="workspace-main-content">
+                        <!-- Song Structure Builder -->
+                        <div id="song-structure-builder" class="builder-card" aria-label="Song Structure Timeline">
+                            <div class="builder-header">
+                                <div class="title-wrap">
+                                    <h2>Song Structure</h2>
+                                    <span class="field-hint">Arrange sections for your composition</span>
+                                </div>
+                                <div class="template-controls">
+                                    <label for="load-template-select" class="sr-only">Load Structure Template</label>
+                                    <select id="load-template-select" class="form-select-sm">
+                                        <option value="" disabled selected>Load Structure Template...</option>
+                                        <optgroup label="Presets">
+                                            <option value="full-song">Full Song (Intro-Verse-PreChorus-Chorus-Verse-Chorus-Bridge-Chorus-Outro)</option>
+                                            <option value="pop-standard">Pop Standard (Verse-PreChorus-Chorus-Verse-Chorus-Chorus)</option>
+                                            <option value="lofi-loop">Lo-fi Loop (A-B-A-B)</option>
+                                        </optgroup>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <!-- Timeline Container -->
+                            <div id="structure-timeline" class="timeline-dropzone" role="list" aria-label="Song Sections Timeline"></div>
+
+                            <div class="builder-toolbar">
+                                <div class="add-section-dropdown-wrapper">
+                                    <button type="button" id="add-section-toggle-btn" class="btn secondary-btn" aria-haspopup="true" aria-expanded="false">+ Add Section</button>
+                                    <div id="section-type-menu" class="dropdown-menu hidden" role="menu">
+                                        <button role="menuitem" class="dropdown-item add-type-btn" data-type="Intro">Intro</button>
+                                        <button role="menuitem" class="dropdown-item add-type-btn" data-type="Verse">Verse</button>
+                                        <button role="menuitem" class="dropdown-item add-type-btn" data-type="Pre-Chorus">Pre-Chorus</button>
+                                        <button role="menuitem" class="dropdown-item add-type-btn" data-type="Chorus">Chorus</button>
+                                        <button role="menuitem" class="dropdown-item add-type-btn" data-type="Bridge">Bridge</button>
+                                        <button role="menuitem" class="dropdown-item add-type-btn" data-type="Instrumental">Instrumental</button>
+                                        <button role="menuitem" class="dropdown-item add-type-btn" data-type="Final Chorus">Final Chorus</button>
+                                        <button role="menuitem" class="dropdown-item add-type-btn" data-type="Outro">Outro</button>
+                                    </div>
+                                </div>
+                                <button type="button" id="save-preset-btn" class="btn text-btn">Save Structure as Preset</button>
+                            </div>
+                        </div>
+
+                        <!-- Generated Progressions Display Area -->
+                        <section id="progression-display" aria-label="Generated Chord Progressions">
+                            <div class="display-header">
+                                <h2>Generated Progressions</h2>
+                                <div class="global-results-toolbar">
+                                    <div class="scale-indicator-pill">
+                                        <span class="label">Scale:</span>
+                                        <span id="active-scale-display" class="value">Not Set</span>
+                                    </div>
+                                    <button type="button" id="regen-all-btn" class="btn secondary-btn">Regenerate All Sections</button>
+                                    <button type="button" id="lock-all-btn" class="btn icon-btn" title="Lock All Progressions">🔓</button>
+                                </div>
+                            </div>
+
+                            <div id="progression-results" class="progression-results-grid" role="region" aria-label="Section Progressions">
+                                <div class="empty-state-large">
+                                    <div class="illustration-placeholder">🎵</div>
+                                    <h3>Ready to Compose</h3>
+                                    <p>Configure your harmonic settings, arrange your song structure, and click 'Generate Progressions' to begin mapping out your music.</p>
+                                </div>
+                            </div>
+                        </section>
+                    </section>
+                </div>
+            </section>
+        </main>
+
+        <!-- Global Application Footer -->
+        <footer class="site-footer">
+            <div class="footer-content max-width-container">
+                <p><strong>ChordCraft v1</strong> — Theory-Driven Songwriting Assistant</p>
+                <div class="footer-meta">
+                    <span>Built with HTML, CSS & Vanilla JS</span>
+                    <span class="separator">•</span>
+                    <button id="view-keyboard-shortcuts-btn" class="btn text-btn btn-sm">Shortcuts</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modals and Overlays -->
+    <div id="modal-overlay" class="modal-overlay hidden" aria-hidden="true" role="presentation">
+        <div id="modal-container" class="modal-container" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal Title</h3>
+                <button id="close-modal-btn" class="btn icon-btn close-modal" aria-label="Close Modal Dialog">✕</button>
+            </div>
+            <div id="modal-body" class="modal-body"></div>
+            <div id="modal-footer" class="modal-footer hidden"></div>
+        </div>
+    </div>
+
+    <!-- Notification Toast Container -->
+    <aside id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true" aria-label="Notifications"></aside>
+
+    <!-- Essential Modular Scripts -->
+    <script src="js/storage.js" type="module"></script>
+    <script src="js/presets.js" type="module"></script>
+    <script src="js/theory.js" type="module"></script>
+    <script src="js/ui.js" type="module"></script>
+    <script src="js/app.js" type="module"></script>
+</body>
+</html>
